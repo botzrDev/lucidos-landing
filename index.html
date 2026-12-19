@@ -18,7 +18,7 @@
 <meta property="og:description" content="A secure, post-runsheet ownership database for independent Oklahoma land brokerages. Owners, offers, leases, sight drafts and client reports in one place. Unlimited users.">
 <meta property="og:url" content="https://example.com/">
 <!-- PLACEHOLDER: 1200x630 share image -->
-<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lucid-OS: ownership database for Oklahoma land brokerages">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lucid-OS | Run 200+ sections without spreadsheet chaos">
 <meta name="twitter:description" content="Ownership database for independent Oklahoma land brokerages. Priced per active section, unlimited users.">
-<meta name="twitter:image" content="https://example.com/og-image.png">
+<meta name="twitter:image" content="https://example.com/assets/og-image.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23A3432A'/%3E%3Cpath d='M9 8v16h14' stroke='%23F6F1EA' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
@@ -147,7 +147,7 @@ p{margin:0}
 .pill{white-space:nowrap;justify-self:start;font-size:.68rem;font-weight:650;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
 .pill.ok{background:#E3EADF;color:#2F4A27;border-color:#C9D6C1}
 .pill.warn{background:var(--accent-wash);color:var(--accent-ink);border-color:#E4C6B6}
-.hero .shot{transform:rotate(.4deg)}
+
 @media (max-width:560px){.sk-row{grid-template-columns:2fr 1fr}.sk-row>:nth-child(2),.sk-row>:nth-child(4){display:none}.hero .shot{transform:none}}
 .hero .sk-row{font-size:.84rem}
 .hero .shot-body{padding:22px;gap:14px}
@@ -155,6 +155,19 @@ p{margin:0}
 .shot-sum div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 .shot-sum b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--ink);line-height:1.1}
 .shot-sum span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.shot.real img{width:100%;height:auto;display:block;background:#fff}
+.shot.real figcaption{font-family:var(--sans);border-top:1px solid var(--line);font-size:.86rem}
+.hero-media,.trust-media{position:relative}
+.hero-media{padding-bottom:40px}
+.hero-media .shot figcaption,.trust-media .shot figcaption{padding-right:calc(30% + 12px)}
+.phone{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--ink);background:#fff;box-shadow:0 30px 60px -30px rgba(40,22,12,.55)}
+.hero-phone,.trust-phone{position:absolute;width:30%;max-width:200px;right:-18px;bottom:0}
+.trust-media{margin-top:40px;padding-bottom:48px;margin-right:24px}
+.feature .phone-frame{background:var(--bg-2);padding:24px 24px 0;display:flex;flex-direction:column;align-items:center}
+.feature .phone-frame .phone{width:min(240px,62%);aspect-ratio:600/700;height:auto;object-fit:cover;object-position:top;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;box-shadow:none}
+.feature .phone-frame figcaption{align-self:stretch;margin:0 -24px;background:var(--bg)}
+@media (max-width:560px){.hero-phone,.trust-phone{right:-6px;width:34%}}
 
 /* Sections */
 section{padding:var(--section) 0}
@@ -319,24 +332,14 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
       </ul>
     </div>
 
-    <!-- PLACEHOLDER: hero product screenshot (section dashboard). Replace this figure with an <img>. -->
-    <figure class="shot reveal" role="img" aria-label="Screenshot placeholder: section dashboard showing lease status by section">
-      <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot placeholder</span></div>
-      <div class="shot-body" aria-hidden="true">
-        <div class="shot-sum">
-          <div><b>186</b><span>Active sections</span></div>
-          <div><b>38</b><span>Offers out</span></div>
-          <div><b>9</b><span>Drafts due</span></div>
-        </div>
-        <div class="sk-row head"><span>Section / owner</span><span>Client</span><span>Status</span><span>NMA</span></div>
-        <div class="sk-row"><span>14-12N-8W &middot; R. Kessler (fictional)</span><span><span class="sk w70"></span></span><span class="pill ok">Signed</span><span><span class="sk w50"></span></span></div>
-        <div class="sk-row"><span>22-11N-9W &middot; Dalby Heirs (fictional)</span><span><span class="sk w60"></span></span><span class="pill warn">Countered</span><span><span class="sk w40"></span></span></div>
-        <div class="sk-row"><span>03-13N-7W &middot; M. Okafor (fictional)</span><span><span class="sk w80"></span></span><span class="pill">Offer out</span><span><span class="sk w60"></span></span></div>
-        <div class="sk-row"><span>27-12N-8W &middot; T. Lindqvist (fictional)</span><span><span class="sk w50"></span></span><span class="pill ok">Recorded</span><span><span class="sk w70"></span></span></div>
-        <div class="sk-row"><span><span class="sk w90"></span></span><span><span class="sk w60"></span></span><span class="pill">Open</span><span><span class="sk w40"></span></span></div>
-      </div>
-      <figcaption>Screenshot placeholder: section dashboard (1600 x 1000 recommended)</figcaption>
-    </figure>
+    <div class="hero-media reveal">
+      <figure class="shot real">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/leasing-status-1600.webp" srcset="assets/leasing-status-800.webp 800w, assets/leasing-status-1600.webp 1600w" sizes="(max-width:960px) 92vw, 560px" width="1600" height="1250" alt="Lucid-OS status report for a 202-unit project: each section with unit acres, net mineral acres found, acres leased, percent leased against goal, and stuck owners" loading="eager" fetchpriority="high">
+        <figcaption>Where leasing stands, section by section. Names and data in all screenshots are fictional.</figcaption>
+      </figure>
+      <img class="phone hero-phone" src="assets/phone-payments-600.webp" srcset="assets/phone-payments-300.webp 300w, assets/phone-payments-600.webp 600w" sizes="(max-width:560px) 34vw, 240px" width="600" height="1022" alt="Lucid-OS on a phone: bonus payments past due and due this week" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 
@@ -381,15 +384,9 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Tested at 200 sections</span>
         <h3>Owners and sections, one record each</h3>
         <p>Every owner and every section, tracked once. Your crew sees who has been contacted, what was offered and where each tract stands.</p>
-        <!-- PLACEHOLDER: screenshot of owner and section tracking -->
-        <figure class="shot" role="img" aria-label="Screenshot placeholder: owner and section tracking">
-          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="sk-row head"><span>Owner</span><span>Section</span><span>Status</span><span>Last touch</span></div>
-            <div class="sk-row"><span><span class="sk w80"></span></span><span><span class="sk w60"></span></span><span class="pill">Contacted</span><span><span class="sk w50"></span></span></div>
-            <div class="sk-row"><span><span class="sk w60"></span></span><span><span class="sk w70"></span></span><span class="pill ok">Signed</span><span><span class="sk w40"></span></span></div>
-          </div>
-          <figcaption>Placeholder: owner and section tracking</figcaption>
+        <figure class="shot real phone-frame">
+          <img class="phone" src="assets/phone-owner-page-600.webp" srcset="assets/phone-owner-page-300.webp 300w, assets/phone-owner-page-600.webp 600w" sizes="(max-width:560px) 34vw, 240px" width="600" height="1022" alt="Owner page on a landman’s phone: owner, tract, net mineral acres and status" loading="lazy" decoding="async">
+          <figcaption>Owner page, on a landman’s phone</figcaption>
         </figure>
       </article>
 
@@ -397,15 +394,10 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Tested at 64,000 rows</span>
         <h3>Bring your spreadsheets in, checked first</h3>
         <p>Import your existing CSV. Lucid-OS shows you what it found and what looks wrong before anything saves, so a bad column never lands in your book.</p>
-        <!-- PLACEHOLDER: screenshot of CSV import check step -->
-        <figure class="shot" role="img" aria-label="Screenshot placeholder: spreadsheet import check step">
-          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="sk-row head"><span>Row</span><span>Column</span><span>Check</span><span>Action</span></div>
-            <div class="sk-row"><span><span class="sk w40"></span></span><span><span class="sk w70"></span></span><span class="pill ok">OK</span><span><span class="sk w50"></span></span></div>
-            <div class="sk-row"><span><span class="sk w40"></span></span><span><span class="sk w60"></span></span><span class="pill warn">Review</span><span><span class="sk w50"></span></span></div>
-          </div>
-          <figcaption>Placeholder: import check step</figcaption>
+        <figure class="shot real">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/import-check-1600.webp" srcset="assets/import-check-800.webp 800w, assets/import-check-1600.webp 1600w" sizes="(max-width:860px) 92vw, 520px" width="1600" height="1250" alt="Import check step: 2,558 rows to add, 2 rows that cannot be imported with the reason, and 42 things to look at, before anything saves" loading="lazy" decoding="async">
+          <figcaption>The check step. Nothing is saved yet.</figcaption>
         </figure>
       </article>
 
@@ -413,7 +405,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Signing locks the lease</span>
         <h3>Offers, counters and lease drafts</h3>
         <p>Track every offer and counter against the owner. Generate the lease draft from the same record. Once it is signed, the lease locks so nobody edits it after the fact.</p>
-        <!-- PLACEHOLDER: screenshot of offer / counter / lease draft -->
+        <!-- PLACEHOLDER: screenshot of offer / counter / lease draft (use desktop-04-offer-and-counter) -->
         <figure class="shot" role="img" aria-label="Screenshot placeholder: offers, counters and lease drafts">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
           <div class="shot-body" aria-hidden="true">
@@ -421,7 +413,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
             <div class="sk-row"><span><span class="sk w70"></span></span><span><span class="sk w50"></span></span><span><span class="sk w50"></span></span><span class="pill ok">Locked</span></div>
             <div class="sk-row"><span><span class="sk w80"></span></span><span><span class="sk w50"></span></span><span><span class="sk w40"></span></span><span class="pill">Draft</span></div>
           </div>
-          <figcaption>Placeholder: offers and lease drafts</figcaption>
+          <figcaption>Placeholder: offer and counter screenshot</figcaption>
         </figure>
       </article>
 
@@ -429,15 +421,10 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Past due and due this week</span>
         <h3>County recording and sight drafts</h3>
         <p>Track recording by county and bonus payments by sight draft. One view shows what is past due and what is due this week, so nothing ages out on you.</p>
-        <!-- PLACEHOLDER: screenshot of recording / sight draft due view -->
-        <figure class="shot" role="img" aria-label="Screenshot placeholder: recording and sight draft due view">
-          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="sk-row head"><span>Draft</span><span>County</span><span>Due</span><span>Status</span></div>
-            <div class="sk-row"><span><span class="sk w60"></span></span><span><span class="sk w50"></span></span><span><span class="sk w40"></span></span><span class="pill warn">Past due</span></div>
-            <div class="sk-row"><span><span class="sk w70"></span></span><span><span class="sk w60"></span></span><span><span class="sk w40"></span></span><span class="pill">This week</span></div>
-          </div>
-          <figcaption>Placeholder: recording and sight drafts</figcaption>
+        <figure class="shot real">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/payments-1600.webp" srcset="assets/payments-800.webp 800w, assets/payments-1600.webp 1600w" sizes="(max-width:860px) 92vw, 520px" width="1600" height="1250" alt="Bonus payments view: 3 sight drafts past due, 652 due this week, 1,775 on track, soonest due at the top" loading="lazy" decoding="async">
+          <figcaption>Sight drafts: past due and due this week at the top</figcaption>
         </figure>
       </article>
 
@@ -445,15 +432,10 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Time to invoice</span>
         <h3>Landman time, mileage and client invoices</h3>
         <p>Your landmen log time and mileage against the project. Client invoices build from those entries instead of from a stack of day sheets.</p>
-        <!-- PLACEHOLDER: screenshot of time, mileage and invoices -->
-        <figure class="shot" role="img" aria-label="Screenshot placeholder: landman time, mileage and invoices">
-          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="sk-row head"><span>Landman</span><span>Days</span><span>Miles</span><span>Invoice</span></div>
-            <div class="sk-row"><span><span class="sk w70"></span></span><span><span class="sk w40"></span></span><span><span class="sk w50"></span></span><span class="pill ok">Sent</span></div>
-            <div class="sk-row"><span><span class="sk w60"></span></span><span><span class="sk w40"></span></span><span><span class="sk w40"></span></span><span class="pill">Open</span></div>
-          </div>
-          <figcaption>Placeholder: time, mileage and invoices</figcaption>
+        <figure class="shot real">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/billing-1600.webp" srcset="assets/billing-800.webp 800w, assets/billing-1600.webp 1600w" sizes="(max-width:860px) 92vw, 520px" width="1600" height="1250" alt="Billing page: amount ready to bill, with forms to log a landman’s day and mileage" loading="lazy" decoding="async">
+          <figcaption>Log time and mileage, then bill it as one invoice</figcaption>
         </figure>
       </article>
 
@@ -461,15 +443,10 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <span class="tested">Excel or CSV</span>
         <h3>Ownership schedules and status reports</h3>
         <p>Pull the ownership schedule or a status report in Excel or CSV. Each one is kept as a frozen, dated copy, so you can show exactly what you sent and when.</p>
-        <!-- PLACEHOLDER: screenshot of reports list with dated copies -->
-        <figure class="shot" role="img" aria-label="Screenshot placeholder: ownership schedule and status reports">
-          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ph-tag">Screenshot</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="sk-row head"><span>Report</span><span>Client</span><span>Dated</span><span>Format</span></div>
-            <div class="sk-row"><span><span class="sk w80"></span></span><span><span class="sk w50"></span></span><span><span class="sk w60"></span></span><span class="pill">XLSX</span></div>
-            <div class="sk-row"><span><span class="sk w70"></span></span><span><span class="sk w60"></span></span><span><span class="sk w60"></span></span><span class="pill">CSV</span></div>
-          </div>
-          <figcaption>Placeholder: reports with frozen dated copies</figcaption>
+        <figure class="shot real">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/reports-saved-1600.webp" srcset="assets/reports-saved-800.webp 800w, assets/reports-saved-1600.webp 1600w" sizes="(max-width:860px) 92vw, 520px" width="1600" height="1240" alt="Report downloads in Excel or CSV, with a list of saved copies showing who made each one and when" loading="lazy" decoding="async">
+          <figcaption>Every download is kept, dated, with who made it</figcaption>
         </figure>
       </article>
     </div>
@@ -483,6 +460,14 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
       <p class="eyebrow">Client trust</p>
       <h2 id="trust-title">Your clients' data, handled like it matters.</h2>
       <p class="lede">Operators trust you with their ownership. Lucid-OS gives you something concrete to show them when they ask how it is kept.</p>
+      <div class="trust-media">
+        <figure class="shot real">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/client-owner-page-1600.webp" srcset="assets/client-owner-page-800.webp 800w, assets/client-owner-page-1600.webp 1600w" sizes="(max-width:900px) 92vw, 460px" width="1600" height="1250" alt="An owner page as a client viewer sees it: status, calls and letters, and a note that access is view only" loading="lazy" decoding="async">
+          <figcaption>What a client viewer sees: their project, view only</figcaption>
+        </figure>
+        <img class="phone trust-phone" src="assets/phone-client-viewer-600.webp" srcset="assets/phone-client-viewer-300.webp 300w, assets/phone-client-viewer-600.webp 600w" sizes="(max-width:560px) 34vw, 240px" width="600" height="1022" alt="The same read-only owner page on a client’s phone" loading="lazy" decoding="async">
+      </div>
     </div>
     <ul class="trust-list">
       <li class="reveal">
