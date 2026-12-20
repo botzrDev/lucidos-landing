@@ -1,0 +1,16 @@
+# Everything in this repo is published as the public site, except what is
+# listed here. Same format as .gitignore.
+
+# Dotfiles and dot-folders: .git, .github, .gitignore, .env and so on
+.*
+!.well-known
+
+# Wrangler and tooling
+wrangler.jsonc
+wrangler.toml
+node_modules
+package.json
+package-lock.json
+
+# Repo documents
+/README.md
