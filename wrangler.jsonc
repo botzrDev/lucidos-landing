@@ -1,0 +1,18 @@
+// Cloudflare Workers configuration for the Lucid-OS landing page.
+// The site is plain static files, so there is no Worker code. Cloudflare serves
+// the files in this repo, minus anything listed in .assetsignore.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "lucidos-landing",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  // Required by `npx wrangler preview`, the command Cloudflare runs to build a
+  // preview for every branch that is not the production branch. It is empty
+  // because previews need no settings of their own.
+  "previews": {}
+}

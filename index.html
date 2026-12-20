@@ -115,7 +115,7 @@ p{margin:0}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .brand-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
-.nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav-links{position:relative;display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:.95rem;font-weight:500}
 .nav-links a:hover{color:var(--ink)}
 .nav .btn{gap:0;min-height:42px;padding:9px 18px;font-size:.92rem}
@@ -283,12 +283,28 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 .foot .brand{font-size:1.15rem}
 .foot .tag{margin-top:10px;max-width:28em}
 
-/* Motion */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+/* Stacked sheets: each section pins when you reach its end and the next one
+   slides over it. Script adds .stack to <html>, and only when motion is allowed. */
+.stack{scroll-behavior:auto} /* the wipe handles jumps; a glide would fight Back and Forward */
+.stack main > section{position:sticky;top:var(--stick,0px);background:var(--bg)}
+.stack main > section.band{background:var(--bg-2)}
+.stack main > section + section{border-top:1px solid var(--line-2)}
+.stack main > section + section::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;margin-bottom:1px;background:linear-gradient(to top,rgba(48,26,14,.16),rgba(48,26,14,.05) 45%,rgba(48,26,14,0));opacity:var(--lift,0);pointer-events:none}
+.stack main > section::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--out,0) * .09);pointer-events:none}
+.stack main > section.under > .wrap{transform-origin:50% var(--oy,50%);transform:translateY(calc(var(--out,0) * -7vh)) scale(calc(1 - var(--out,0) * .045));opacity:calc(1 - var(--out,0) * .62)}
+main > section:focus{outline:none}
+
+/* Township wipe on in-page links: 36 tiles, filled in the order sections are
+   numbered in a township (1 in the northeast corner, snaking down to 36). */
+.twp{position:fixed;inset:var(--head,73px) 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);visibility:hidden;pointer-events:none}
+.twp.on{visibility:visible;pointer-events:auto}
+.twp span{display:grid;place-items:center;opacity:0;background:var(--bg);box-shadow:inset 0 0 0 .5px var(--line-2);font-family:var(--serif);font-weight:600;font-size:clamp(.85rem,1.5vw,1.15rem);color:var(--muted)}
+
+/* Nav marker: the eyebrow dash, riding under the section you are in */
+.nav-marker{position:absolute;left:0;bottom:-10px;width:22px;height:2px;border-radius:2px;background:var(--accent);opacity:0;pointer-events:none}
+.jumping .nav-marker{transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
+.nav-links a[aria-current]{color:var(--ink)}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -332,7 +348,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
       </ul>
     </div>
 
-    <div class="hero-media reveal">
+    <div class="hero-media">
       <figure class="shot real">
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/leasing-status-1600.webp" srcset="assets/leasing-status-800.webp 800w, assets/leasing-status-1600.webp 1600w" sizes="(max-width:960px) 92vw, 560px" width="1600" height="1250" alt="Lucid-OS status report for a 202-unit project: each section with unit acres, net mineral acres found, acres leased, percent leased against goal, and stuck owners" loading="eager" fetchpriority="high">
@@ -346,22 +362,22 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 2. PROBLEM -->
 <section id="problem" class="band" aria-labelledby="problem-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">The problem</p>
       <h2 id="problem-title">Past 50 sections, the workbook starts running you.</h2>
     </div>
     <div class="pains">
-      <article class="pain reveal">
+      <article class="pain">
         <span class="num">01</span>
         <h3>Three workbooks, three answers.</h3>
         <p>Every landman keeps a copy. Nobody knows which one is right, and two of your people end up calling the same owner in the same week.</p>
       </article>
-      <article class="pain reveal">
+      <article class="pain">
         <span class="num">02</span>
         <h3>Client data on a shared drive.</h3>
         <p>Ownership for three operators sits in folders anyone with a link can open, and there is no record of who downloaded what.</p>
       </article>
-      <article class="pain reveal">
+      <article class="pain">
         <span class="num">03</span>
         <h3>Fridays go to paperwork.</h3>
         <p>Your crew chiefs spend the end of every week rebuilding status reports and chasing day sheets instead of running the crew.</p>
@@ -373,14 +389,14 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 3. WHAT IT DOES -->
 <section id="features" aria-labelledby="features-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">What it does</p>
       <h2 id="features-title">Picks up where the runsheet ends.</h2>
       <p class="lede">Once ownership is run, Lucid-OS is where your crew works it: every owner, offer, lease, draft and invoice in one place, for every client.</p>
     </div>
 
     <div class="features">
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Tested at 200 sections</span>
         <h3>Owners and sections, one record each</h3>
         <p>Every owner and every section, tracked once. Your crew sees who has been contacted, what was offered and where each tract stands.</p>
@@ -390,7 +406,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </figure>
       </article>
 
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Tested at 64,000 rows</span>
         <h3>Bring your spreadsheets in, checked first</h3>
         <p>Import your existing CSV. Lucid-OS shows you what it found and what looks wrong before anything saves, so a bad column never lands in your book.</p>
@@ -401,7 +417,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </figure>
       </article>
 
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Signing locks the lease</span>
         <h3>Offers, counters and lease drafts</h3>
         <p>Track every offer and counter against the owner. Generate the lease draft from the same record. Once it is signed, the lease locks so nobody edits it after the fact.</p>
@@ -417,7 +433,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </figure>
       </article>
 
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Past due and due this week</span>
         <h3>County recording and sight drafts</h3>
         <p>Track recording by county and bonus payments by sight draft. One view shows what is past due and what is due this week, so nothing ages out on you.</p>
@@ -428,7 +444,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </figure>
       </article>
 
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Time to invoice</span>
         <h3>Landman time, mileage and client invoices</h3>
         <p>Your landmen log time and mileage against the project. Client invoices build from those entries instead of from a stack of day sheets.</p>
@@ -439,7 +455,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </figure>
       </article>
 
-      <article class="feature reveal">
+      <article class="feature">
         <span class="tested">Excel or CSV</span>
         <h3>Ownership schedules and status reports</h3>
         <p>Pull the ownership schedule or a status report in Excel or CSV. Each one is kept as a frozen, dated copy, so you can show exactly what you sent and when.</p>
@@ -456,7 +472,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 4. CLIENT TRUST -->
 <section id="trust" class="band" aria-labelledby="trust-title">
   <div class="wrap trust-grid">
-    <div class="section-head reveal" style="margin-bottom:0">
+    <div class="section-head" style="margin-bottom:0">
       <p class="eyebrow">Client trust</p>
       <h2 id="trust-title">Your clients' data, handled like it matters.</h2>
       <p class="lede">Operators trust you with their ownership. Lucid-OS gives you something concrete to show them when they ask how it is kept.</p>
@@ -470,19 +486,19 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
       </div>
     </div>
     <ul class="trust-list">
-      <li class="reveal">
+      <li>
         <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="6.5" height="6.5"/><rect x="11" y="2.5" width="6.5" height="6.5"/><rect x="2.5" y="11" width="6.5" height="6.5"/><rect x="11" y="11" width="6.5" height="6.5"/></svg></span>
         <div><h3>Microsoft sign-in</h3><p>Your crew signs in with the Microsoft accounts you already manage. Role-based access decides who can see and change what.</p></div>
       </li>
-      <li class="reveal">
+      <li>
         <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1.5 10s3-6 8.5-6 8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z"/><circle cx="10" cy="10" r="2.6"/></svg></span>
         <div><h3>Read-only client viewers</h3><p>Give each client a viewer account. They see their own projects and nothing else, and they cannot change a thing.</p></div>
       </li>
-      <li class="reveal">
+      <li>
         <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M8 10.5h5M8 13.5h5"/></svg></span>
         <div><h3>Frozen, dated reports</h3><p>Every ownership schedule and status report is kept exactly as it went out, with the date, so there is never an argument about what was sent.</p></div>
       </li>
-      <li class="reveal">
+      <li>
         <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg></span>
         <div><h3>A record of every change</h3><p>Every edit, sign-in, export and download is recorded: who, what and when.</p></div>
       </li>
@@ -493,38 +509,38 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 5. PLANNED -->
 <section id="planned" aria-labelledby="planned-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">Planned for Oklahoma</p>
       <h2 id="planned-title">What we are building next, stated plainly.</h2>
       <p class="lede">These are not built yet. They are on the plan because Oklahoma leasing work needs them.</p>
     </div>
     <div class="planned-grid">
-      <article class="planned reveal">
+      <article class="planned">
         <span class="badge-planned">Planned</span>
         <h3>Free operator seats with a live read-only project view</h3>
         <p>Your operator clients would get seats at no charge and a live, read-only view of their project, so they stop asking you for status.</p>
       </article>
-      <article class="planned reveal">
+      <article class="planned">
         <span class="badge-planned">Planned</span>
         <h3>One-click OCC pooling packet</h3>
         <p>A pooling packet for the Oklahoma Corporation Commission, built from the leasing records your crew already keeps day to day.</p>
       </article>
     </div>
-    <p class="note reveal">Planned means planned. We will not sell you on these, and we will tell you when they ship.</p>
+    <p class="note">Planned means planned. We will not sell you on these, and we will tell you when they ship.</p>
   </div>
 </section>
 
 <!-- 6. PRICING -->
 <section id="pricing" class="band" aria-labelledby="pricing-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">Pricing</p>
       <h2 id="pricing-title">Priced per active section. Unlimited users.</h2>
       <p class="lede">Add ten contract landmen for a push and your bill does not move. You pay for the work in the program, not for headcount.</p>
     </div>
 
     <div class="price-grid">
-      <article class="price reveal" aria-labelledby="t1">
+      <article class="price" aria-labelledby="t1">
         <span class="tier" id="t1">Up to 5 sections</span>
         <p class="amt">$0 <small>/ month</small></p>
         <p class="cap">Try it on a real project.</p>
@@ -533,7 +549,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
           <li>Everything that is built today</li>
         </ul>
       </article>
-      <article class="price reveal" aria-labelledby="t2">
+      <article class="price" aria-labelledby="t2">
         <span class="tier" id="t2">Up to 30 sections</span>
         <p class="amt">$350 <small>/ month</small></p>
         <p class="cap">A single program or a small book.</p>
@@ -543,7 +559,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </ul>
         <p class="founding">Founding: 90 days free, then $175/mo for a year</p>
       </article>
-      <article class="price feat reveal" aria-labelledby="t3">
+      <article class="price feat" aria-labelledby="t3">
         <span class="mark">Multi-client</span>
         <span class="tier" id="t3">Up to 100 sections</span>
         <p class="amt">$900 <small>/ month</small></p>
@@ -554,7 +570,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         </ul>
         <p class="founding">Founding: 90 days free, then $450/mo for a year</p>
       </article>
-      <article class="price reveal" aria-labelledby="t4">
+      <article class="price" aria-labelledby="t4">
         <span class="tier" id="t4">Up to 250 sections</span>
         <p class="amt">$1,900 <small>/ month</small></p>
         <p class="cap">A full multi-client leasing program.</p>
@@ -566,7 +582,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
       </article>
     </div>
 
-    <aside class="offer reveal" aria-label="Founding brokerage offer">
+    <aside class="offer" aria-label="Founding brokerage offer">
       <span class="seal" aria-hidden="true">Founding<br>OK</span>
       <div>
         <h3>Founding Oklahoma brokerages: 90 days free, then 50% off for a year.</h3>
@@ -582,10 +598,10 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <section id="founder" aria-labelledby="founder-title">
   <div class="wrap founder">
     <!-- PLACEHOLDER: founder photo. Replace this div with <img src="founder.jpg" alt="[Founder name], founder of Lucid-OS" width="720" height="900" loading="lazy">. -->
-    <div class="photo-ph reveal" role="img" aria-label="Founder photo placeholder">
+    <div class="photo-ph" role="img" aria-label="Founder photo placeholder">
       <div><span class="ph-tag">Photo placeholder</span><br>Founder photo, 4:5 portrait</div>
     </div>
-    <div class="reveal">
+    <div>
       <p class="eyebrow">From the founder</p>
       <h2 id="founder-title" class="sr-only">About the founder</h2>
       <blockquote>Built in Oklahoma, for Oklahoma brokerages. I would rather show you the real thing for 20 minutes than send you a brochure.</blockquote>
@@ -602,33 +618,33 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 8. FAQ -->
 <section id="faq" class="band" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">Questions</p>
       <h2 id="faq-title">Straight answers.</h2>
     </div>
     <div class="faq">
-      <details class="reveal">
+      <details>
         <summary>Who owns the data?<span class="plus" aria-hidden="true"></span></summary>
         <div class="answer">
           <p>Your brokerage does. Ownership schedules and status reports export to Excel or CSV whenever you need them, and every export and download is recorded.</p>
           <p>Client viewer accounts are read-only and limited to that client's own projects.</p>
         </div>
       </details>
-      <details class="reveal">
+      <details>
         <summary>We run everything in Excel. How hard is switching?<span class="plus" aria-hidden="true"></span></summary>
         <div class="answer">
           <p>Save your workbook as CSV and import it. Import has been tested at 64,000 rows, and it shows you what it found and what needs a second look before anything saves.</p>
           <p>Bring a real workbook to the walkthrough and we will run it in front of you.</p>
         </div>
       </details>
-      <details class="reveal">
+      <details>
         <summary>Our crew goes from 4 to 25 depending on the month. What does that cost?<span class="plus" aria-hidden="true"></span></summary>
         <div class="answer">
           <p>Nothing extra. Users are unlimited at every tier. You pay by active sections, so staffing up for a push does not change your bill.</p>
           <p>Role-based access means a contract landman gets the access their role needs and nothing more.</p>
         </div>
       </details>
-      <details class="reveal">
+      <details>
         <summary>Does it do maps or build runsheets?<span class="plus" aria-hidden="true"></span></summary>
         <div class="answer">
           <p>No. Lucid-OS does not do GIS or mapping, and it does not build runsheets. It is where you work the ownership after the runsheet is done.</p>
@@ -642,7 +658,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 <!-- 9. FINAL CTA -->
 <section id="book" aria-labelledby="book-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">Book a walkthrough</p>
       <h2 id="book-title">20 minutes. Your sections, your questions.</h2>
       <p class="lede">Pick a time below, or leave your details and we will call you. No slide deck.</p>
@@ -650,7 +666,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
 
     <div class="book-grid">
       <!-- PLACEHOLDER: booking embed. Paste the Calendly inline widget or Microsoft Bookings iframe here, replacing this div. -->
-      <div class="embed-ph reveal" id="booking-embed">
+      <div class="embed-ph" id="booking-embed">
         <span class="ph-tag">Booking embed placeholder</span>
         <h3>Calendly or Microsoft Bookings goes here</h3>
         <p>Replace this block with the scheduling embed code. Until then, the button below opens the booking page.</p>
@@ -658,7 +674,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
         <a class="btn btn-primary" href="#BOOKING-LINK-PLACEHOLDER" data-placeholder="booking-link">Book a 20-minute walkthrough <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
 
-      <div class="form-card reveal">
+      <div class="form-card">
         <h3>Rather we call you?</h3>
         <p>Four fields. The founder calls you back personally.</p>
         <!-- PLACEHOLDER: replace FORM-ID-PLACEHOLDER with your Formspree form ID (the part after /f/ in your Formspree form URL). -->
@@ -718,14 +734,189 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);font-size:.93rem;col
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
-  // Subtle reveal on scroll
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    els.forEach(function(el){io.observe(el)});
-  }else{els.forEach(function(el){el.classList.add('in')})}
+  /* ---------- Section transitions ----------
+     Stacked sheets while scrolling, a township wipe on in-page links and a
+     marker in the nav. With reduced motion the page stays flat and links
+     behave natively; only the marker remains, stepping instead of gliding. */
+  var root=document.documentElement,main=document.getElementById('main');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var S=Array.prototype.filter.call(main.children,function(el){return el.tagName==='SECTION'})
+    .map(function(el,i){return {el:el,i:i,h:0,top:0,v:{}}});
+  var vh=window.innerHeight,ticking=false;
+  function clamp(v){return v<0?0:v>1?1:v}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function stacked(){return root.classList.contains('stack')}
+  function setVar(s,name,val){if(s.v[name]!==val){s.v[name]=val;s.el.style.setProperty(name,val)}}
+  function topOf(s){return s.i?s.top:0}
+
+  // Where each section sits when nothing is pinned. Pinned sections report
+  // shifted positions, so the natural ones are added up from heights.
+  function measure(){
+    vh=window.innerHeight;
+    root.style.setProperty('--head',header.offsetHeight+'px');
+    var y=main.getBoundingClientRect().top+window.scrollY;
+    S.forEach(function(s){
+      s.h=s.el.getBoundingClientRect().height;s.top=y;y+=s.h;   // fractional: rounding would drift down the page
+      s.el.style.setProperty('--stick',Math.min(0,vh-s.h)+'px');     // a tall section pins by its bottom edge
+      s.el.style.setProperty('--oy',(s.h-Math.min(s.h,vh)/2)+'px');  // and recedes around its visible part
+    });
+    marks=null;
+  }
+
+  // Nav marker
+  var navUl=document.querySelector('.nav-links'),links=Array.prototype.slice.call(navUl.querySelectorAll('a'));
+  var marker=document.createElement('li'),marks=null,current=null;
+  marker.className='nav-marker';marker.setAttribute('aria-hidden','true');navUl.appendChild(marker);
+  function mark(y){
+    if(!navUl.offsetWidth)return;                       // the links are hidden on small screens
+    if(!marks){
+      var base=navUl.getBoundingClientRect().left,x=links[0].getBoundingClientRect().left-base;
+      marks=S.map(function(s){
+        var a=s.el.id?navUl.querySelector('a[href="#'+s.el.id+'"]'):null;
+        if(a)x=a.getBoundingClientRect().left-base;
+        return {x:x,o:a?1:0,a:a};                       // sections without a link fade the marker out in place
+      });
+    }
+    var cur=0,t=1;
+    for(var i=1;i<S.length;i++){
+      var ti=clamp((vh*.6-(S[i].top-y))/(vh*.28));      // hands over as the next section rises past mid-screen
+      if(ti>0){cur=i;t=ti}
+    }
+    if(reduce.matches)t=t<.5?0:1;
+    var a=marks[Math.max(0,cur-1)],b=marks[cur],e=ease(t);
+    marker.style.transform='translateX('+(cur?a.x+(b.x-a.x)*e:b.x).toFixed(1)+'px)';
+    marker.style.opacity=(cur?a.o+(b.o-a.o)*e:b.o).toFixed(3);
+    var on=(t>=.5?b:a).a;
+    if(on!==current){
+      if(current)current.removeAttribute('aria-current');
+      if(on)on.setAttribute('aria-current','location');
+      current=on;
+    }
+  }
+
+  function frame(){
+    ticking=false;
+    var y=window.scrollY;
+    if(stacked()){
+      for(var i=1;i<S.length;i++){
+        var s=S[i],prev=S[i-1];
+        var span=Math.min(prev.h,vh);                   // prev is pinned once s is this far from the top
+        var out=clamp((span-(s.top-y))/span);           // 0 = untouched, 1 = fully covered by s
+        setVar(prev,'--out',out.toFixed(4));
+        setVar(s,'--lift',(out<1?clamp(out*5):0).toFixed(3));
+        prev.el.classList.toggle('under',out>0&&out<1);
+      }
+    }
+    mark(y);
+  }
+  function queue(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+
+  // Township wipe
+  var twp=document.createElement('div'),tiles=[],wiping=false;
+  twp.className='twp';twp.setAttribute('aria-hidden','true');
+  for(var r=0;r<6;r++)for(var c=0;c<6;c++){
+    var n=r%2?r*6+c+1:r*6+6-c;                          // first row runs east to west, the next one back again
+    var tile=document.createElement('span');
+    tile.textContent=n;twp.appendChild(tile);tiles.push({el:tile,n:n});
+  }
+  document.body.appendChild(twp);
+
+  function finished(list){return Promise.all(list.map(function(a){return a.finished}))}
+  function wipe(s,y,done){
+    if(wiping)return;
+    if(!twp.animate||!window.Promise){window.scrollTo(0,y);done();return}
+    wiping=true;
+    var cs=getComputedStyle(root);
+    var bg=cs.getPropertyValue(s.el.classList.contains('band')?'--bg-2':'--bg').trim();
+    var warm=cs.getPropertyValue('--accent-wash').trim();
+    function end(){
+      twp.classList.remove('on');wiping=false;
+      setTimeout(function(){root.classList.remove('jumping')},520);
+      done();
+    }
+    twp.classList.add('on');root.classList.add('jumping');
+    var cover=tiles.map(function(t){
+      return t.el.animate(
+        [{opacity:0,backgroundColor:warm},{opacity:1,backgroundColor:warm,offset:.4},{opacity:1,backgroundColor:bg}],
+        {duration:230,delay:(t.n-1)*6,easing:'ease-out',fill:'both'});
+    });
+    finished(cover).then(function(){
+      window.scrollTo(0,y);frame();
+      var clear=tiles.map(function(t){
+        return t.el.animate([{opacity:1},{opacity:0}],{duration:180,delay:40+(t.n-1)*6,easing:'ease-in',fill:'both'});
+      });
+      return finished(clear).then(function(){cover.concat(clear).forEach(function(a){a.cancel()})});
+    }).then(end,end);
+  }
+
+  // In-page links. A pinned section reports the wrong position to the browser,
+  // so these are routed to the natural one, and the section lands flush.
+  function sectionFor(hash){
+    if(hash==='#top')return S[0];
+    for(var i=1;i<S.length;i++)if(S[i].el.id&&'#'+S[i].el.id===hash)return S[i];
+    return null;
+  }
+  document.addEventListener('click',function(ev){
+    if(!stacked()||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    var a=ev.target.closest&&ev.target.closest('a[href^="#"]');
+    var href=a&&a.getAttribute('href'),s=a&&sectionFor(href);
+    if(!s)return;
+    ev.preventDefault();
+    if(wiping)return;
+    var y=topOf(s);
+    function land(){if(s.i){s.el.setAttribute('tabindex','-1');s.el.focus({preventScroll:true})}}
+    if(location.hash!==href)try{history.pushState(null,'',href)}catch(e){}
+    if(Math.abs(window.scrollY-y)<2)land();else wipe(s,y,land);
+  });
+
+  // Back, Forward and hand-typed hashes: the browser aims at where a pinned
+  // section currently sits, which is the wrong place, so aim again
+  window.addEventListener('hashchange',function(){
+    var s=sectionFor(location.hash);
+    if(s&&stacked()&&!wiping){window.scrollTo(0,topOf(s));frame()}
+  });
+
+  // Tabbing back into a sheet that is covered brings it out from under the stack
+  var tabbing=false;
+  document.addEventListener('keydown',function(ev){if(ev.key==='Tab')tabbing=true},true);
+  document.addEventListener('pointerdown',function(){tabbing=false},true);
+  document.addEventListener('focusin',function(ev){
+    if(!tabbing||!stacked()||wiping)return;
+    var el=ev.target,r=el.getBoundingClientRect();
+    var hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    if(!hit||header.contains(hit))return;
+    for(var i=0;i<S.length;i++){
+      var s=S[i];
+      if(s.el===el||!s.el.contains(el))continue;
+      if(!s.el.contains(hit)){
+        var off=r.top-s.el.getBoundingClientRect().top;
+        window.scrollTo(0,Math.max(0,Math.min(s.top+off-vh*.4,s.top+Math.max(0,s.h-vh))));
+      }
+      break;
+    }
+  });
+
+  function setMotion(){
+    root.classList.toggle('stack',!reduce.matches);
+    S.forEach(function(s){
+      s.v={};s.el.classList.remove('under');
+      s.el.style.removeProperty('--out');s.el.style.removeProperty('--lift');
+    });
+    measure();frame();
+  }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',function(){measure();frame()});
+  window.addEventListener('load',function(){measure();frame()});
+  if('ResizeObserver' in window)new ResizeObserver(function(){measure();queue()}).observe(main);  // FAQ rows opening
+  if(reduce.addEventListener)reduce.addEventListener('change',setMotion);
+  setMotion();
+
+  // Arriving on a link such as /#pricing: land the sheet flush, as a click would
+  var arrived=sectionFor(location.hash);
+  var nav=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(arrived&&stacked()&&(!nav||nav.type==='navigate')){
+    window.addEventListener('load',function(){measure();window.scrollTo(0,topOf(arrived));frame()});
+  }
 
   // Lead form: validates, then posts to Formspree in the background and shows the result
   var form=document.getElementById('lead-form'),status=document.getElementById('form-status');
